@@ -76,7 +76,7 @@ def add_student():
         "gender" : gender,
         "course" : course,
         "phone_number" : Phone_num,
-        "emial": email
+        "email": email
     }
     students.append(new_student)
     print(f"student {name} successfully added")
@@ -89,11 +89,11 @@ def display_student():
         print("No student found.")
         return
 
-    print(f"{'st_id':<10}{'name':<20}{'age':<6}{'gender':<10}{'course':<30}{'phone_number':<15}{'email'}")
+    print(f"{'st_id':<10}{'name':<20}{'age':<6}{'gender':<10}{'course':<30}{'phone_number':<15}{'email':<20}")
     print("-" * 119)
 
     for student in students:
-        print(f"{student['st_id']:<10}{student['name']:<20}{student['age']:<6}{student['gender']:<10}{student['course']:<30}{student['phone_number']:<15}{student['email']}")
+        print(f"{student['st_id']:<10}{student['name']:<20}{student['age']:<6}{student['gender']:<10}{student['course']:<30}{student['phone_number']:<15}{student['email']:<20}")
 
 
 # --------------------- search for a student -------------------------------
@@ -136,23 +136,75 @@ def update_student():
             new_email = input(f"[{student["email"]}]: ").strip()
 
             if new_name:
-                student["name"] == new_name
+                student["name"] = new_name
             if new_age:
-                student["age"] == new_age
+                student["age"] = new_age
             if new_gender:
-                student["gender"] == new_gender
+                student["gender"] = new_gender
             if new_course:
-                student["course"] == new_course
+                student["course"] = new_course
             if new_phone_number:
-                student["phone_number"] == new_phone_number
+                student["phone_number"] = new_phone_number
             if new_email:
-                student["email"] == new_email
+                student["email"] = new_email
 
             print ("student update sucessfully!")
             return
     print("Nostudent found")
 
-update_student()
+# ---------------------- delete student ----------------------
+def delete_student():
+    print("\n","-"* 40,"Search Students","-"* 40)
+    st_id = input("Enter ID to deletre student: ").strip()
 
-           
+    for student in students:
+        if student["st_id"] == st_id:
+            confirm = input(f"Are you sure. You want to delete '{student["name"]}'? (y/n)").strip().lower()
 
+            if confirm == "y":
+                students.remove(student)
+                print("Student delete sucessfully!")
+
+            else:
+                print("Deletion Cancelled")
+            return
+    print(f"No student found with this ID")
+
+# -------------------------- main interface -----------------------------------
+def show_menu():
+    print("\n"+"="* 40)
+    print("        STUDENT MANAGEMENT SYSTEM")
+    print("=" * 40)
+    print("1. Add Student")
+    print("2. Display All Student")
+    print("3. Search Student")
+    print("4. Update Student")
+    print("5. Delete Student")
+    print("6. Exit")
+    print("=" * 40)
+
+# ------------------------ main program logic-----------------------------
+def main():
+    while True:
+        show_menu()
+        choice = input("Enter your choice (1-6): ").strip()
+
+        if choice == "1":
+             add_student()
+        elif choice == "2":
+            display_student()
+        elif choice == "3":
+            search_student()
+        elif choice == "4":
+            update_student()
+        elif choice == "5":
+            delete_student()
+        elif choice == "6":
+            print("\n GOODBYE!")
+            break
+        else:
+            print("Invalid choice. Please enter a number between 1-6")
+
+# ----------- entry point---------------------------------
+if __name__ == "__main__":
+    main()
